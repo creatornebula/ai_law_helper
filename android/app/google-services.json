@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "451597310239",
+    "project_id": "ai-law-helper",
+    "storage_bucket": "ai-law-helper.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:451597310239:android:ad434b9b428dc9c031382a",
+        "android_client_info": {
+          "package_name": "com.example.ai_law_helper"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9_PMY_H65CWqauJEvMiT-8vHhRU8cOaY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
