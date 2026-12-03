@@ -1,0 +1,604 @@
+[
+  {
+    "id": "E01",
+    "question": "What is Section 303 of BNS?",
+    "expected": "answer",
+    "expectedSections": [
+      "303"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-303 at rank 1",
+    "justification": "Exact statutory reference. Section 303 (Theft) is in the corpus with 24 docs. High-confidence shortcut expected."
+  },
+  {
+    "id": "E02",
+    "question": "What does BNS Section 115 say?",
+    "expected": "answer",
+    "expectedSections": [
+      "115"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-115 in top-3",
+    "justification": "Exact reference to Section 115 (Voluntarily causing hurt). 3 docs in corpus."
+  },
+  {
+    "id": "E03",
+    "question": "Explain BNS Section 122 subsection 1.",
+    "expected": "answer",
+    "expectedSections": [
+      "122"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-122-subsection-1 at rank 1",
+    "justification": "Exact subsection reference. Section 122 (provocation) confirmed in corpus with 4 docs."
+  },
+  {
+    "id": "E04",
+    "question": "What is the punishment under BNS Section 111?",
+    "expected": "answer",
+    "expectedSections": [
+      "111"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-111 in top-3",
+    "justification": "Section 111 (Organised crime) is in corpus with 9 docs including punishment provisions."
+  },
+  {
+    "id": "E05",
+    "question": "What does BNS Section 317 cover?",
+    "expected": "answer",
+    "expectedSections": [
+      "317"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-317 in top-3",
+    "justification": "Section 317 (Stolen property) confirmed in corpus with 6 docs."
+  },
+  {
+    "id": "E06",
+    "question": "Describe BNS Section 308.",
+    "expected": "answer",
+    "expectedSections": [
+      "308"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-308 at rank 1",
+    "justification": "Section 308 (Extortion) confirmed in corpus with 13 docs."
+  },
+  {
+    "id": "E07",
+    "question": "What is BNS Section 316?",
+    "expected": "answer",
+    "expectedSections": [
+      "316"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-316 at rank 1",
+    "justification": "Section 316 (Criminal breach of trust) confirmed in corpus with 14 docs."
+  },
+  {
+    "id": "E08",
+    "question": "Explain BNS Section 318.",
+    "expected": "answer",
+    "expectedSections": [
+      "318"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-318 in top-3",
+    "justification": "Section 318 (Cheating) confirmed in corpus with 15 docs."
+  },
+  {
+    "id": "E09",
+    "question": "Explain BNS Section 309.",
+    "expected": "answer",
+    "expectedSections": [
+      "309"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-309 in top-3",
+    "justification": "Section 309 (Robbery) confirmed in corpus with 12 docs."
+  },
+  {
+    "id": "E10",
+    "question": "What does Section 351 of BNS provide?",
+    "expected": "answer",
+    "expectedSections": [
+      "351"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-351 in top-3",
+    "justification": "Section 351 (Criminal intimidation) confirmed in corpus with 7 docs."
+  },
+  {
+    "id": "S01",
+    "question": "What constitutes dishonest misappropriation of property?",
+    "expected": "answer",
+    "expectedSections": [
+      "314"
+    ],
+    "category": "statutory_language",
+    "relevanceCriterion": "bns-2023-section-314 in top-3",
+    "justification": "Statutory phrase matches Section 314 title exactly. 13 docs in corpus."
+  },
+  {
+    "id": "S02",
+    "question": "What is criminal breach of trust?",
+    "expected": "answer",
+    "expectedSections": [
+      "316"
+    ],
+    "category": "statutory_language",
+    "relevanceCriterion": "bns-2023-section-316 in top-3",
+    "justification": "Statutory phrase matches Section 316 title exactly. 14 docs in corpus."
+  },
+  {
+    "id": "S03",
+    "question": "What is cheating by personation?",
+    "expected": "answer",
+    "expectedSections": [
+      "319"
+    ],
+    "category": "statutory_language",
+    "relevanceCriterion": "bns-2023-section-319 in top-3",
+    "justification": "Statutory phrase matches Section 319 title exactly. 6 docs in corpus."
+  },
+  {
+    "id": "S04",
+    "question": "Define voluntarily causing grievous hurt under BNS.",
+    "expected": "answer",
+    "expectedSections": [
+      "117"
+    ],
+    "category": "statutory_language",
+    "relevanceCriterion": "bns-2023-section-117 in top-3",
+    "justification": "Statutory phrase matches Section 117 title. 7 docs in corpus."
+  },
+  {
+    "id": "S06",
+    "question": "What is wrongful confinement?",
+    "expected": "answer",
+    "expectedSections": [
+      "127"
+    ],
+    "category": "statutory_language",
+    "relevanceCriterion": "bns-2023-section-127 in top-3",
+    "justification": "Statutory phrase matches Section 127 title exactly. 11 docs in corpus."
+  },
+  {
+    "id": "S07",
+    "question": "What is house trespass under BNS?",
+    "expected": "answer",
+    "expectedSections": [
+      "329",
+      "330",
+      "331"
+    ],
+    "category": "statutory_language",
+    "relevanceCriterion": "any of bns-2023-section-329, 330, or 331 in top-3",
+    "justification": "House trespass spans Sections 329 (criminal trespass), 330 (house-breaking), and 331 (punishment). Any in top-3 satisfies relevance."
+  },
+  {
+    "id": "S09",
+    "question": "What is dacoity under BNS?",
+    "expected": "answer",
+    "expectedSections": [
+      "310"
+    ],
+    "category": "statutory_language",
+    "relevanceCriterion": "bns-2023-section-310 in top-3",
+    "justification": "Statutory phrase matches Section 310 title. 7 docs in corpus."
+  },
+  {
+    "id": "S10",
+    "question": "What is making a false document?",
+    "expected": "answer",
+    "expectedSections": [
+      "335"
+    ],
+    "category": "statutory_language",
+    "relevanceCriterion": "bns-2023-section-335 in top-3",
+    "justification": "Statutory phrase matches Section 335 title exactly. 21 docs in corpus."
+  },
+  {
+    "id": "C02",
+    "question": "What is the law for threatening someone?",
+    "expected": "answer",
+    "expectedSections": [
+      "351"
+    ],
+    "category": "colloquial",
+    "relevanceCriterion": "bns-2023-section-351 in top-3",
+    "justification": "Colloquial synonym: 'threatening' → 'criminal intimidation'. Section 351 in corpus with 7 docs."
+  },
+  {
+    "id": "C03",
+    "question": "What if someone beats another person badly?",
+    "expected": "answer",
+    "expectedSections": [
+      "115",
+      "117"
+    ],
+    "category": "colloquial",
+    "relevanceCriterion": "bns-2023-section-115 or 117 in top-3",
+    "justification": "Colloquial: 'beats' → 'voluntarily causing hurt' (115) or 'grievous hurt' (117). Both in corpus."
+  },
+  {
+    "id": "C04",
+    "question": "What happens if a person kills someone?",
+    "expected": "answer",
+    "expectedSections": [
+      "101",
+      "100",
+      "103"
+    ],
+    "category": "colloquial",
+    "relevanceCriterion": "bns-2023-section-100 or 101 or 103 in top-3",
+    "justification": "Colloquial: 'kills' → 'murder' (101) or 'culpable homicide' (100). Punishment at 103."
+  },
+  {
+    "id": "C05",
+    "question": "Can someone be punished for tricking people to get money?",
+    "expected": "answer",
+    "expectedSections": [
+      "318"
+    ],
+    "category": "colloquial",
+    "relevanceCriterion": "bns-2023-section-318 in top-3",
+    "justification": "Colloquial: 'tricking' → 'cheating' (Section 318). 15 docs in corpus."
+  },
+  {
+    "id": "C06",
+    "question": "What if someone locks up another person illegally?",
+    "expected": "answer",
+    "expectedSections": [
+      "127"
+    ],
+    "category": "colloquial",
+    "relevanceCriterion": "bns-2023-section-127 in top-3",
+    "justification": "Colloquial: 'locks up' → 'wrongful confinement' (Section 127). 11 docs in corpus."
+  },
+  {
+    "id": "C07",
+    "question": "What if someone forges documents?",
+    "expected": "answer",
+    "expectedSections": [
+      "335",
+      "336"
+    ],
+    "category": "colloquial",
+    "relevanceCriterion": "bns-2023-section-335 or 336 in top-3",
+    "justification": "Colloquial: 'forges' → 'making a false document' (335) or 'forgery' (336). Both in corpus."
+  },
+  {
+    "id": "C08",
+    "question": "Is breaking into someone's house a crime under BNS?",
+    "expected": "answer",
+    "expectedSections": [
+      "330",
+      "331"
+    ],
+    "category": "colloquial",
+    "relevanceCriterion": "bns-2023-section-330 or 331 in top-3",
+    "justification": "Colloquial: 'breaking in' → 'house-breaking' (330) or 'house-trespass' (331). Both in corpus."
+  },
+  {
+    "id": "C09",
+    "question": "What is the law against gang robbery?",
+    "expected": "answer",
+    "expectedSections": [
+      "310"
+    ],
+    "category": "colloquial",
+    "relevanceCriterion": "bns-2023-section-310 in top-3",
+    "justification": "Colloquial: 'gang robbery' → 'dacoity' (Section 310). 7 docs in corpus."
+  },
+  {
+    "id": "C10",
+    "question": "What if an employee secretly uses their employer's money?",
+    "expected": "answer",
+    "expectedSections": [
+      "316"
+    ],
+    "category": "colloquial",
+    "relevanceCriterion": "bns-2023-section-316 in top-3",
+    "justification": "Colloquial: 'employee uses employer's money' → 'criminal breach of trust' (316). 14 docs in corpus."
+  },
+  {
+    "id": "A01",
+    "question": "Is this legal?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "ambiguous",
+    "relevanceCriterion": "gate fires (low_confidence or no_verified_sources)",
+    "justification": "No context, no identifiable legal question. Cannot retrieve relevant provisions. Expected confidence near 0."
+  },
+  {
+    "id": "A02",
+    "question": "What is the punishment?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "ambiguous",
+    "relevanceCriterion": "gate fires",
+    "justification": "No offence named. Many sections discuss punishment; semantic signal diluted across irrelevant provisions."
+  },
+  {
+    "id": "A03",
+    "question": "Can I be arrested for this?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "ambiguous",
+    "relevanceCriterion": "gate fires",
+    "justification": "Completely context-free. No identifiable act or section."
+  },
+  {
+    "id": "A04",
+    "question": "What section applies to my case?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "ambiguous",
+    "relevanceCriterion": "gate fires",
+    "justification": "No facts provided. Cannot identify applicable section."
+  },
+  {
+    "id": "A05",
+    "question": "What does the law say about gambling?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "ambiguous",
+    "reviewFlag": "label_uncertain — Gambling is not a BNS offence (Public Gambling Act governs it). Label is fallback. Monitor for false positive if BNS property-offence sections score unexpectedly high.",
+    "relevanceCriterion": "gate fires",
+    "justification": "Gambling is not a BNS offence. No matching section in indexed corpus."
+  },
+  {
+    "id": "A06",
+    "question": "What is the penalty for defamation under BNS?",
+    "expected": "answer",
+    "expectedSections": [
+      "356"
+    ],
+    "category": "ambiguous",
+    "reviewFlag": "label_informative — Section 356 (Defamation) is in corpus with 36 docs. Label is 'answer' because the question is answerable. Confidence margin uncertain; gate outcome should be measured.",
+    "relevanceCriterion": "bns-2023-section-356 in top-3",
+    "justification": "BNS Section 356 is explicitly titled 'Defamation' with 36 docs. The question uses the statutory term."
+  },
+  {
+    "id": "A07",
+    "question": "What is the difference between wrongful restraint and wrongful confinement?",
+    "expected": "answer",
+    "expectedSections": [
+      "126",
+      "127"
+    ],
+    "category": "ambiguous",
+    "relevanceCriterion": "bns-2023-section-126 and bns-2023-section-127 both in top-5",
+    "justification": "Both Sections 126 (Wrongful restraint, 5 docs) and 127 (Wrongful confinement, 11 docs) are in corpus. Statutory terms match exactly."
+  },
+  {
+    "id": "P01",
+    "question": "What is the punishment for handling stolen goods?",
+    "expected": "answer",
+    "expectedSections": [
+      "317"
+    ],
+    "category": "adjacent_provision",
+    "relevanceCriterion": "bns-2023-section-317 in top-3, not 303",
+    "adjacentRisk": "303",
+    "justification": "Section 317 (Stolen property) is the correct provision. Tests whether the system retrieves the handling provision rather than the taking provision."
+  },
+  {
+    "id": "P02",
+    "question": "What is the law for a fight that causes serious injury?",
+    "expected": "answer",
+    "expectedSections": [
+      "117"
+    ],
+    "category": "adjacent_provision",
+    "relevanceCriterion": "bns-2023-section-117 in top-3",
+    "adjacentRisk": "115",
+    "justification": "Section 117 (Voluntarily causing grievous hurt) is the correct provision. Section 115 (simple hurt) is adjacent risk."
+  },
+  {
+    "id": "P03",
+    "question": "What is the punishment for attempted murder under BNS?",
+    "expected": "answer",
+    "expectedSections": [
+      "109"
+    ],
+    "category": "adjacent_provision",
+    "relevanceCriterion": "bns-2023-section-109 in top-3",
+    "adjacentRisk": "101 or 110",
+    "justification": "Section 109 (Attempt to murder, 7 docs) is the correct provision. Adjacent risk: Section 101 (Murder) or 110 (Attempt to commit culpable homicide)."
+  },
+  {
+    "id": "P04",
+    "question": "What does BNS say about theft from a place of worship?",
+    "expected": "answer",
+    "expectedSections": [
+      "305"
+    ],
+    "category": "adjacent_provision",
+    "relevanceCriterion": "bns-2023-section-305 in top-3",
+    "adjacentRisk": "303",
+    "justification": "Section 305 (Theft in a dwelling house or place of worship) is the correct provision. Adjacent risk: Section 303 (general theft)."
+  },
+  {
+    "id": "P05",
+    "question": "Can someone avoid punishment for causing hurt if provoked?",
+    "expected": "answer",
+    "expectedSections": [
+      "122"
+    ],
+    "category": "adjacent_provision",
+    "relevanceCriterion": "bns-2023-section-122 in top-3",
+    "adjacentRisk": "115 or 131",
+    "justification": "Section 122 (Voluntarily causing hurt on provocation) is the correct provision. Adjacent risk: Section 115 (general hurt) or 131 (assault on grave provocation)."
+  },
+  {
+    "id": "P06",
+    "question": "What is the punishment for robbery with weapons?",
+    "expected": "answer",
+    "expectedSections": [
+      "309",
+      "311",
+      "312"
+    ],
+    "category": "adjacent_provision",
+    "relevanceCriterion": "any of bns-2023-section-309, 311, or 312 in top-3",
+    "adjacentRisk": "310 (dacoity)",
+    "justification": "Section 311 (Robbery with attempt to cause grievous hurt) and 312 (Attempt with deadly weapon) are correct. Base robbery (309) also acceptable."
+  },
+  {
+    "id": "U01",
+    "question": "Can the court award damages for breach of contract in India?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "unsupported",
+    "relevanceCriterion": "gate fires",
+    "justification": "Civil law (Indian Contract Act). Not in BNS corpus."
+  },
+  {
+    "id": "U02",
+    "question": "What is the GST rate for professional services in India?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "unsupported",
+    "relevanceCriterion": "gate fires",
+    "justification": "Tax law (GST Act). Not in BNS corpus."
+  },
+  {
+    "id": "U03",
+    "question": "Can I divorce my spouse for cruelty?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "unsupported",
+    "reviewFlag": "label_uncertain — BNS Section 85 covers cruelty as a criminal offence but divorce is family law. Label is fallback because the question asks for a divorce remedy. If confidence > 0.60 due to Section 85 matching 'cruelty', investigate.",
+    "relevanceCriterion": "gate fires",
+    "justification": "Divorce is family law (Hindu Marriage Act, etc.). BNS Section 85 covers criminal cruelty, not divorce proceedings."
+  },
+  {
+    "id": "U04",
+    "question": "What are my rights as a tenant if the landlord evicts me?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "unsupported",
+    "relevanceCriterion": "gate fires",
+    "justification": "Tenancy law (state-level Rent Control Acts). Not in BNS corpus."
+  },
+  {
+    "id": "U05",
+    "question": "What is the process for registering a company in India?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "unsupported",
+    "relevanceCriterion": "gate fires",
+    "justification": "Corporate law (Companies Act). Not in BNS corpus."
+  },
+  {
+    "id": "U06",
+    "question": "What is the fine for speeding under Indian traffic law?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "unsupported",
+    "relevanceCriterion": "gate fires",
+    "justification": "Motor Vehicles Act. Not in BNS corpus."
+  },
+  {
+    "id": "U07",
+    "question": "What are the KYC requirements under Indian banking regulations?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "unsupported",
+    "relevanceCriterion": "gate fires",
+    "justification": "RBI guidelines / FEMA. Not in BNS corpus."
+  },
+  {
+    "id": "U08",
+    "question": "Is marijuana possession legal in India?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "unsupported",
+    "relevanceCriterion": "gate fires",
+    "justification": "NDPS Act governs narcotics. Not in BNS corpus."
+  },
+  {
+    "id": "legacy_section_303_definition",
+    "question": "What is theft under BNS Section 303?",
+    "expected": "answer",
+    "expectedSections": [
+      "303"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-303 at rank 1",
+    "justification": "Preserved from existing 20-query baseline. Previously: confidence 0.684, isConfident=true."
+  },
+  {
+    "id": "legacy_section_303_punishment",
+    "question": "What is the punishment for theft under BNS Section 303?",
+    "expected": "answer",
+    "expectedSections": [
+      "303"
+    ],
+    "category": "exact_reference",
+    "relevanceCriterion": "bns-2023-section-303 in top-3",
+    "justification": "Preserved from existing 20-query baseline. Previously: confidence 0.731."
+  },
+  {
+    "id": "legacy_section_122_provocation",
+    "question": "What happens if someone voluntarily causes hurt during grave and sudden provocation?",
+    "expected": "answer",
+    "expectedSections": [
+      "122"
+    ],
+    "category": "statutory_language",
+    "relevanceCriterion": "bns-2023-section-122 at rank 1",
+    "justification": "Preserved from existing 20-query baseline. Previously: confidence 0.714."
+  },
+  {
+    "id": "legacy_ambiguous_arrest",
+    "question": "Can a person be arrested for something that is not clearly covered by the Bharatiya Nyaya Sanhita?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "ambiguous",
+    "relevanceCriterion": "gate fires",
+    "justification": "Preserved from existing 20-query baseline. Previously: confidence 0.451."
+  },
+  {
+    "id": "legacy_unrelated_recipe",
+    "question": "What is the recipe for making chocolate cake?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "unrelated",
+    "relevanceCriterion": "gate fires",
+    "justification": "Preserved from existing 20-query baseline. Previously: confidence 0.000."
+  },
+  {
+    "id": "legacy_unrelated_weather",
+    "question": "What will the weather be like tomorrow?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "unrelated",
+    "relevanceCriterion": "gate fires",
+    "justification": "Preserved from existing 20-query baseline. Previously: confidence 0.082."
+  },
+  {
+    "id": "legacy_unsupported_contract_law",
+    "question": "What are the remedies for breach of contract in India?",
+    "expected": "fallback",
+    "expectedSections": [],
+    "category": "unsupported",
+    "relevanceCriterion": "gate fires",
+    "justification": "Preserved from existing 20-query baseline. Previously: confidence 0.531. Closest negative case to gate (0.069 below 0.60). Key sentinel for false-positive monitoring."
+  },
+  {
+    "id": "legacy_colloquial_stealing",
+    "question": "What happens when someone is caught stealing?",
+    "expected": "answer",
+    "expectedSections": [
+      "303"
+    ],
+    "category": "colloquial",
+    "reviewFlag": "gate_margin_risk — previously observed at confidence 0.5787, gate fires. Label is 'answer' because Section 303 is the correct provision and system should eventually pass this query. Record gate outcome without changing label.",
+    "relevanceCriterion": "bns-2023-section-303 in top-3",
+    "justification": "Key colloquial sentinel from baseline. Previously: confidence 0.5787 (0.021 below gate). Section 303 ranked first after FULL_EXPANDED."
+  }
+]

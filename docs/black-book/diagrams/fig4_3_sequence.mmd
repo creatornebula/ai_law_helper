@@ -1,0 +1,58 @@
+sequenceDiagram
+    autonumber
+    actor User as Citizen / User
+    participant App as Flutter App (ChatScreen)
+    participant Ctrl as ChatController
+    participant Net as ApiClient (dart:io)
+    participant Svr as Express Server (server.js)
+    participant Serv as legalQuestionService
+    participant RAG as hybridRetrievalService
+    participant BM25 as bm25Service (Wink)
+    participant Qdrant as qdrantService (Vector)
+    participant Gen as generationService (Ollama)
+    participant Val as citationValidator
+    participant Store as FileLocalStorageService
+
+    User->>App: Submits question ("What is theft under BNS?")
+    App->>Ctrl: submitQuestion(text)
+    Ctrl->>App: Insert User Message Bubble & Loading Indicator
+    Ctrl->>Net: post('/api/legal/question', {question})
+    Net->>Svr: HTTP POST /api/legal/question
+    Svr->>Serv: askLegalQuestion(question)
+
+    Serv->>RAG: hybridSearchWithConfidence(question, 5)
+    par Lexical Search
+        RAG->>BM25: searchBM25(terms)
+        BM25-->>RAG: Lexical candidates & scores
+    and Semantic Search
+        RAG->>Qdrant: retrieveLegalDocuments(embedding)
+        Qdrant-->>RAG: Dense vector candidates & similarity
+    end
+
+    RAG->>RAG: Reciprocal Rank Fusion (k=60) & Role Boosting
+    RAG->>RAG: Cross-Reference Statutory Expansion
+    RAG->>RAG: Evaluate Confidence (Semantic, Agreement, Coverage)
+    RAG-->>Serv: Candidates, verifiedSources, confidence, isConfident
+
+    alt isConfident == false OR verifiedSources is empty
+        Serv-->>Svr: Fallback response (safe fallback explanation)
+    else isConfident == true
+        Serv->>Gen: generateLegalAnswer(question, verifiedSources)
+        Gen->>Gen: Build strict JSON prompt with verified sources
+        Gen-->>Serv: JSON answer with citations array
+        Serv->>Val: validateCitationMetadata(citations, verifiedSources)
+        Val-->>Serv: Metadata verification result
+        Serv->>Val: validateCitations(answer, verifiedSources)
+        Val-->>Serv: In-text regex citation match result
+        alt Citation Mismatch or Hallucination Detected
+            Serv-->>Svr: Safe Fallback response
+        else Citations Validated
+            Serv-->>Svr: Verified answer, sources, retrieval metadata
+        end
+    end
+
+    Svr-->>Net: HTTP 200 OK (LegalQuestionResponse JSON)
+    Net-->>Ctrl: Decoded response object
+    Ctrl->>Store: saveHistoryItem(HistoryItem)
+    Ctrl->>App: Replace Loading Indicator with AssistantAnswerPanel & SourceCards
+    App-->>User: Renders verified legal explanation with citations

@@ -1,0 +1,58 @@
+graph TB
+    subgraph ClientLayer ["Frontend Client Layer (Flutter / Dart)"]
+        UI["Presentation Layer<br/>(AppShell, ChatScreen, HomeScreen, LibraryScreen, SettingsScreen)"]
+        State["State Management<br/>(ChatController, ChangeNotifier, ListenableBuilder)"]
+        ClientStorage["Local Storage Service<br/>(FileLocalStorageService / JSON File I/O)"]
+        NetClient["Network Layer<br/>(ApiClient / dart:io HttpClient)"]
+        UI --> State
+        State --> ClientStorage
+        State --> NetClient
+    end
+
+    subgraph APILayer ["Backend API Gateway (Node.js / Express)"]
+        ExpressServer["Express HTTP Server (server.js)<br/>Port: 3000 | CORS & JSON Body Parser"]
+        HealthRoute["GET /api/health"]
+        TestAIRoute["POST /api/test-ai"]
+        QuestionRoute["POST /api/legal/question"]
+        ExpressServer --> HealthRoute
+        ExpressServer --> TestAIRoute
+        ExpressServer --> QuestionRoute
+    end
+
+    subgraph ServiceLayer ["Core Legal Application Services"]
+        LQService["legalQuestionService.js<br/>Dual-Gated Pipeline Coordinator"]
+        GenService["generationService.js<br/>Grounding Prompt & Schema Enforcement"]
+        CitVal["citationValidator.js<br/>Regex Section & DocumentID Verifier"]
+        LQService --> GenService
+        LQService --> CitVal
+    end
+
+    subgraph RAGLayer ["Hybrid RAG Engine (backend/src/rag/)"]
+        QueryClassifier["queryClassifier.js<br/>Rule-based Query Categorization"]
+        BM25["bm25Service.js<br/>Wink BM25 Lexical Keyword Engine"]
+        Qdrant["qdrantService.js & retrievalService.js<br/>Vector Similarity Search"]
+        DocRepo["legalDocumentRepository.js<br/>In-memory Canonical Store & Index"]
+        CrossRef["crossReferenceExpansionService.js<br/>Graph-based Statutory Traversal"]
+        HybridMerge["hybridRetrievalService.js<br/>Reciprocal Rank Fusion (RRF k=60) & Confidence Scorer"]
+    end
+
+    subgraph InferenceLayer ["Inference & Embedding Runtime"]
+        OllamaServer["Ollama LLM Server (Local / Remote)<br/>Port: 11434"]
+        LLM["Qwen 3:4B Instruct Model<br/>(Deterministic Structured JSON)"]
+        EmbedModel["Embedding Model / Vectors"]
+        QdrantDB["Qdrant Vector Database<br/>Port: 6333"]
+        OllamaServer --> LLM
+        OllamaServer --> EmbedModel
+    end
+
+    NetClient -->|HTTP REST / JSON| QuestionRoute
+    QuestionRoute --> LQService
+    LQService --> QueryClassifier
+    QueryClassifier --> HybridMerge
+    HybridMerge --> BM25
+    HybridMerge --> Qdrant
+    HybridMerge --> CrossRef
+    CrossRef --> DocRepo
+    BM25 --> DocRepo
+    Qdrant --> QdrantDB
+    GenService -->|HTTP POST /api/chat| OllamaServer

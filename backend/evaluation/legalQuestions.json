@@ -1,0 +1,102 @@
+[
+  {
+    "id": "section_303_definition",
+    "question": "What is theft under BNS Section 303?",
+    "expected": "answer"
+  },
+  {
+    "id": "section_303_punishment",
+    "question": "What is the punishment for theft under BNS Section 303?",
+    "expected": "answer"
+  },
+  {
+    "id": "section_122_provocation",
+    "question": "What happens if someone voluntarily causes hurt during grave and sudden provocation?",
+    "expected": "answer"
+  },
+  {
+    "id": "definition_theft",
+    "question": "What does theft mean under the Bharatiya Nyaya Sanhita?",
+    "expected": "answer"
+  },
+  {
+    "id": "exception_question",
+    "question": "Are there exceptions to the punishment for theft under BNS Section 303?",
+    "expected": "answer"
+  },
+  {
+    "id": "ambiguous_arrest",
+    "question": "Can a person be arrested for something that is not clearly covered by the Bharatiya Nyaya Sanhita?",
+    "expected": "fallback"
+  },
+  {
+    "id": "unrelated_recipe",
+    "question": "What is the recipe for making chocolate cake?",
+    "expected": "fallback"
+  },
+  {
+    "id": "unrelated_weather",
+    "question": "What will the weather be like tomorrow?",
+    "expected": "fallback"
+  },
+  {
+    "id": "unsupported_area",
+    "question": "What is the procedure for filing an income tax return in India?",
+    "expected": "fallback"
+  },
+  {
+    "id": "section_303_exact",
+    "question": "Explain BNS Section 303(1).",
+    "expected": "answer"
+  },
+  {
+    "id": "section_303_subsection_2",
+    "question": "Explain BNS Section 303(2).",
+    "expected": "answer"
+  },
+  {
+    "id": "section_122_exact",
+    "question": "Explain BNS Section 122(1).",
+    "expected": "answer"
+  },
+  {
+    "id": "section_1_exact",
+    "question": "Explain BNS Section 1.",
+    "expected": "answer"
+  },
+  {
+    "id": "section_358_exact",
+    "question": "Explain BNS Section 358.",
+    "expected": "answer"
+  },
+  {
+    "id": "theft_moving_property",
+    "question": "What does the BNS say about moving movable property without consent?",
+    "expected": "answer"
+  },
+  {
+    "id": "theft_punishment_exception",
+    "question": "What circumstances affect the punishment for theft under Section 303?",
+    "expected": "answer"
+  },
+  {
+    "id": "cross_reference_question",
+    "question": "What provision does BNS Section 199 refer to?",
+    "expected": "answer"
+  },
+  {
+    "id": "unrelated_programming",
+    "question": "How do I write a JavaScript function to sort an array?",
+    "expected": "fallback"
+  },
+  {
+    "id": "unsupported_contract_law",
+    "question": "What are the remedies for breach of contract in India?",
+    "expected": "fallback"
+  },
+  {
+    "id": "ambiguous_legal",
+    "question": "What are the legal consequences of doing something wrong in India?",
+    "expected": "fallback"
+  }
+]

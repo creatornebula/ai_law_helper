@@ -1,0 +1,34 @@
+flowchart TD
+    Start([User Question Received]) --> Clean[Normalize text & extract Section refs]
+    Clean --> Classify[Classify Query: Definition / Penalty / Section Lookup / Concept / Exception]
+
+    Classify --> ForkSearch{Parallel Search Execution}
+    ForkSearch -->|Tokenized Keywords| BM25[Wink BM25 Lexical Search]
+    ForkSearch -->|Dense Embeddings| Dense[Qdrant Cosine Similarity Search]
+
+    BM25 --> Merge[Reciprocal Rank Fusion RRF k=60]
+    Dense --> Merge
+
+    Merge --> RoleBoost[Apply Role Boosts & Provision Hierarchy]
+    RoleBoost --> GraphExpand[Cross-Reference Statutory Graph Expansion]
+
+    GraphExpand --> Gate1{Gate 1: Any Verified Sources?}
+    Gate1 -->|No| SafeFall1[Safe Fallback: no_verified_sources]
+    Gate1 -->|Yes| ConfCalc[Compute Multi-Factor Confidence Score]
+
+    ConfCalc --> Gate2{Gate 2: Confidence >= 0.60?}
+    Gate2 -->|No| SafeFall2[Safe Fallback: low_confidence]
+    Gate2 -->|Yes| LLMGen[Invoke Ollama Qwen-3:4B with Structured Schema]
+
+    LLMGen --> ParseJSON[Parse Strict JSON Output: answer & citations]
+    ParseJSON --> ValMeta{Citation Metadata Matches Verified Sources?}
+    ValMeta -->|Mismatch| SafeFall3[Safe Fallback: metadata_validation_failed]
+
+    ValMeta -->|Valid| ValRegex{In-Text Citations Exactly Supported?}
+    ValRegex -->|Unsupported Section/Subsection| SafeFall4[Safe Fallback: unsupported_citation]
+
+    ValRegex -->|Fully Verified| ReturnSuccess([Assemble & Return Verified Response])
+    SafeFall1 --> ReturnFallback([Assemble Fallback Response with Safe Explanation])
+    SafeFall2 --> ReturnFallback
+    SafeFall3 --> ReturnFallback
+    SafeFall4 --> ReturnFallback

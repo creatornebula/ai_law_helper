@@ -61,3 +61,38 @@ pnpm-debug.log*
 # Local AI / vector database data
 backend/data/
 legal-data/processed/
+
+# Local app data and temporary AI test files
+ai_law_helper_storage.json
+backend/qwen-test.txt
+
+# Legal source files and locally generated datasets
+legal-data/raw/
+legal-data/processed/
+
+# Local audit output
+backend/audit-report.json
+
+# Draft academic report and placeholder screenshots
+docs/black-book/*.pdf
+docs/black-book/*.docx
+docs/black-book/screenshots/
+docs/black-book/create_placeholder_screenshots.py
+docs/black-book/generate_black_book.py
+
+
+# Local legal dataset and metadata
+/legal-data/
+
+# Unfinished presentation and personal project documents
+/AI_Law_Helper_Project_Presentation.pptx
+/generate_presentation.py
+/docs/*.docx
+/backend/evaluation/evaluationResults.backup.json
+
+# Generated evaluation results
+backend/evaluation/evaluationResults*.json
+
+# Generated Black Book documents
+docs/black-book/*.pdf
+docs/black-book/*.docx

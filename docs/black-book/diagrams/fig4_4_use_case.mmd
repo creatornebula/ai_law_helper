@@ -1,0 +1,32 @@
+flowchart TD
+    ActorUser(["Citizen / Legal Seeker"])
+    ActorAdmin(["Legal Knowledge Curator / Admin"])
+
+    subgraph SystemBoundary ["AI Law Helper System"]
+        UC1(["UC-01: Ask Legal Question in Plain Language"])
+        UC2(["UC-02: View Citations & Statutory Source Cards"])
+        UC3(["UC-03: Expand Statutory Provisos & Explanations"])
+        UC4(["UC-04: Copy Citation Text to Clipboard"])
+        UC5(["UC-05: Save Legal Answer to Library"])
+        UC6(["UC-06: Browse Question History"])
+        UC7(["UC-07: Search Saved Answers Locally"])
+        UC8(["UC-08: Toggle Theme (System / Light / Dark)"])
+        UC9(["UC-09: Verify Backend Server Connectivity"])
+        UC10(["UC-10: Ingest & Preprocess Legal Statutes (PDF to Canonical)"])
+        UC11(["UC-11: Index Legal Provisions (BM25 & Vector DB)"])
+        UC12(["UC-12: Inspect Citations & Audit Retrieval Hallucinations"])
+    end
+
+    ActorUser --> UC1
+    ActorUser --> UC2
+    ActorUser --> UC3
+    ActorUser --> UC4
+    ActorUser --> UC5
+    ActorUser --> UC6
+    ActorUser --> UC7
+    ActorUser --> UC8
+    ActorUser --> UC9
+
+    ActorAdmin --> UC10
+    ActorAdmin --> UC11
+    ActorAdmin --> UC12

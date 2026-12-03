@@ -1,0 +1,28 @@
+flowchart LR
+    User([Citizen / User]) -->|Enters Query| FlutterUI[Flutter ChatScreen]
+    FlutterUI -->|Dispatch Action| ChatCtrl[ChatController]
+    ChatCtrl -->|HTTP POST JSON| Backend[Express Backend /api/legal/question]
+
+    Backend -->|Raw Text| Classify[Query Classifier & Preprocessor]
+    Classify -->|Parallel Dispatch| BM25Node[BM25 Lexical Search]
+    Classify -->|Parallel Dispatch| DenseNode[Semantic Vector Search]
+
+    BM25Node -->|Lexical Ranks| RRF[RRF Fusion & Confidence Scorer]
+    DenseNode -->|Semantic Ranks| RRF
+
+    RRF -->|Expand References| Graph[Statutory Graph Expansion]
+    Graph -->|Augmented Context| Gate1{Gate 1: Verified Sources?}
+
+    Gate1 -->|No Verified Sources| Fallback[Safe Fallback Response]
+    Gate1 -->|Pass| Gate2{Gate 2: Confidence >= Threshold?}
+
+    Gate2 -->|Low Confidence| Fallback
+    Gate2 -->|High Confidence| LLMPrompt[Ollama Qwen-3:4B Prompt Context]
+
+    LLMPrompt -->|Structured JSON| CitGate{Citation Validator Gate}
+    CitGate -->|Invalid Citations| Fallback
+    CitGate -->|Verified Pass| ResponseBuilder[Response Builder & Formatter]
+
+    Fallback -->|Safe Notice| ResponseBuilder
+    ResponseBuilder -->|HTTP 200 JSON| FlutterUI
+    ResponseBuilder -->|Async Persist| LocalDB[(Local Device File Storage)]

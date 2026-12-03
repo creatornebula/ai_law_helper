@@ -1,0 +1,20 @@
+flowchart TD
+    subgraph ClientNode ["Client Tier: User Device (Android / iOS / Desktop)"]
+        FlutterApp["Flutter Native App (Compiled binary)<br/>- Flutter UI & Material 3<br/>- FileLocalStorageService<br/>- JSON device cache: ai_law_helper_storage.json"]
+    end
+
+    subgraph ServerNode ["Application Tier: Node.js Backend Server"]
+        NodeServer["Node.js v20+ / Express 5 Runtime<br/>- REST API (Port 3000)<br/>- Hybrid Retrieval Service<br/>- Wink BM25 In-Memory Index<br/>- Canonical Legal Document Cache<br/>- Citation Validator"]
+    end
+
+    subgraph VectorNode ["Vector Database Tier: Qdrant Engine"]
+        QdrantService["Qdrant Vector DB Daemon<br/>- REST API (Port 6333)<br/>- gRPC (Port 6334)<br/>- Dense Statutory Embedding Collections<br/>- Cosine Distance Metric"]
+    end
+
+    subgraph LLMNode ["Inference Tier: Local / Dedicated AI Server"]
+        OllamaEngine["Ollama AI Runtime Engine (Port 11434)<br/>- Model: Qwen 3:4B Instruct<br/>- Deterministic JSON Schema Enforcer<br/>- Zero-shot Grounded Generation"]
+    end
+
+    FlutterApp -->|HTTP / TLS Port 3000| NodeServer
+    NodeServer -->|HTTP REST Port 6333| QdrantService
+    NodeServer -->|HTTP REST Port 11434| OllamaEngine

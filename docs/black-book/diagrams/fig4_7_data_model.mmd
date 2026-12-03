@@ -1,0 +1,84 @@
+classDiagram
+    class LegalSource {
+        +String documentId
+        +String text
+        +String sourceType
+        +String authorityLevel
+        +String actName
+        +String chapterNumber
+        +String chapterTitle
+        +String sectionNumber
+        +String subsection
+        +String title
+        +List relatedSections
+        +String jurisdiction
+        +String language
+        +String sourceAuthority
+        +String sourceUrl
+        +String effectiveFrom
+        +String effectiveTo
+        +String version
+        +String verificationStatus
+        +double rawSemanticScore
+        +double semanticScore
+        +double rawKeywordScore
+        +double keywordScore
+        +double rrfScore
+        +double hybridScore
+        +String retrievalSource
+        +String expandedFrom
+        +displayTitle() String
+        +displaySubtitle() String
+        +citationText() String
+    }
+
+    class LegalQuestionResponse {
+        +bool success
+        +String answer
+        +List~LegalSource~ sources
+        +RetrievalMetadata retrieval
+        +String model
+        +Map diagnostics
+        +isFallback bool
+        +hasSources bool
+    }
+
+    class RetrievalMetadata {
+        +int retrievedCount
+        +int verifiedCount
+        +double confidence
+        +String fallbackReason
+        +bool isFallback
+    }
+
+    class HistoryItem {
+        +String id
+        +String question
+        +DateTime timestamp
+        +List~String~ sourceTitles
+        +toJson() Map
+        +fromJson(Map) HistoryItem
+    }
+
+    class SavedAnswer {
+        +String id
+        +String question
+        +String answer
+        +DateTime savedAt
+        +List~LegalSource~ sources
+        +toJson() Map
+        +fromJson(Map) SavedAnswer
+    }
+
+    class LocalStorageFileSchema {
+        +int version
+        +String themeMode
+        +List~HistoryItem~ history
+        +List~SavedAnswer~ savedAnswers
+    }
+
+    LegalQuestionResponse "1" *-- "many" LegalSource : contains
+    LegalQuestionResponse "1" *-- "1" RetrievalMetadata : contains
+    SavedAnswer "1" *-- "many" LegalSource : embeds verified
+    LocalStorageFileSchema "1" *-- "many" HistoryItem : persists
+    LocalStorageFileSchema "1" *-- "many" SavedAnswer : persists
